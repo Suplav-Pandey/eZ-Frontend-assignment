@@ -1,0 +1,249 @@
+{
+  "info": {
+    "name": "V Films Contact Form API",
+    "description": "API collection for testing the V Films contact form submission endpoint",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Submit Contact Form",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"John Doe\",\n  \"email\": \"john.doe@example.com\",\n  \"phone\": \"9876543210\",\n  \"message\": \"I would like to discuss a film production project with your team. We are looking for a creative partner to bring our vision to life.\"\n}"
+        },
+        "url": {
+          "raw": "https://vernanbackend.ezlab.in/api/contact-us/",
+          "protocol": "https",
+          "host": [
+            "vernanbackend",
+            "ezlab",
+            "in"
+          ],
+          "path": [
+            "api",
+            "contact-us",
+            ""
+          ]
+        },
+        "description": "Submit a contact form with all required fields: name, email, phone, and message"
+      },
+      "response": [
+        {
+          "name": "Successful Submission (200 OK)",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"John Doe\",\n  \"email\": \"john.doe@example.com\",\n  \"phone\": \"9876543210\",\n  \"message\": \"I would like to discuss a film production project with your team.\"\n}"
+            },
+            "url": {
+              "raw": "https://vernanbackend.ezlab.in/api/contact-us/",
+              "protocol": "https",
+              "host": [
+                "vernanbackend",
+                "ezlab",
+                "in"
+              ],
+              "path": [
+                "api",
+                "contact-us",
+                ""
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"message\": \"Contact request submitted and email sent successfully\",\n  \"data\": {\n    \"id\": 461,\n    \"name\": \"John Doe\",\n    \"email\": \"john.doe@example.com\",\n    \"phone\": \"9876543210\",\n    \"message\": \"I would like to discuss a film production project with your team.\",\n    \"created_at\": \"2025-11-09T12:30:00.371578Z\",\n    \"updated_at\": \"2025-11-09T12:30:00.371598Z\"\n  }\n}"
+        }
+      ]
+    },
+    {
+      "name": "Test Validation - Empty Fields",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"\",\n  \"email\": \"\",\n  \"phone\": \"\",\n  \"message\": \"\"\n}"
+        },
+        "url": {
+          "raw": "https://vernanbackend.ezlab.in/api/contact-us/",
+          "protocol": "https",
+          "host": [
+            "vernanbackend",
+            "ezlab",
+            "in"
+          ],
+          "path": [
+            "api",
+            "contact-us",
+            ""
+          ]
+        },
+        "description": "Test API response when submitting empty fields (Note: Front-end should prevent this)"
+      },
+      "response": []
+    },
+    {
+      "name": "Test Invalid Email Format",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Test User\",\n  \"email\": \"notanemail\",\n  \"phone\": \"1234567890\",\n  \"message\": \"Testing invalid email format\"\n}"
+        },
+        "url": {
+          "raw": "https://vernanbackend.ezlab.in/api/contact-us/",
+          "protocol": "https",
+          "host": [
+            "vernanbackend",
+            "ezlab",
+            "in"
+          ],
+          "path": [
+            "api",
+            "contact-us",
+            ""
+          ]
+        },
+        "description": "Test API response with invalid email format (Note: Front-end should catch this)"
+      },
+      "response": []
+    },
+    {
+      "name": "Production Partner Inquiry",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Sarah Johnson\",\n  \"email\": \"sarah.johnson@creativestudio.com\",\n  \"phone\": \"+1-555-123-4567\",\n  \"message\": \"Hello! We're interested in collaborating on a documentary project. Could we schedule a call to discuss production timelines and budget estimates?\"\n}"
+        },
+        "url": {
+          "raw": "https://vernanbackend.ezlab.in/api/contact-us/",
+          "protocol": "https",
+          "host": [
+            "vernanbackend",
+            "ezlab",
+            "in"
+          ],
+          "path": [
+            "api",
+            "contact-us",
+            ""
+          ]
+        },
+        "description": "Example of a typical production inquiry message"
+      },
+      "response": []
+    },
+    {
+      "name": "Branding Service Request",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Michael Chen\",\n  \"email\": \"m.chen@techstartup.io\",\n  \"phone\": \"9988776655\",\n  \"message\": \"Our tech startup needs comprehensive branding services including logo design, brand guidelines, and promotional video content. What packages do you offer?\"\n}"
+        },
+        "url": {
+          "raw": "https://vernanbackend.ezlab.in/api/contact-us/",
+          "protocol": "https",
+          "host": [
+            "vernanbackend",
+            "ezlab",
+            "in"
+          ],
+          "path": [
+            "api",
+            "contact-us",
+            ""
+          ]
+        },
+        "description": "Example of a branding service inquiry"
+      },
+      "response": []
+    },
+    {
+      "name": "General Inquiry",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Priya Sharma\",\n  \"email\": \"priya.s@gmail.com\",\n  \"phone\": \"8899001122\",\n  \"message\": \"I saw your recent work on social media and I'm impressed! I'd love to learn more about your services and pricing.\"\n}"
+        },
+        "url": {
+          "raw": "https://vernanbackend.ezlab.in/api/contact-us/",
+          "protocol": "https",
+          "host": [
+            "vernanbackend",
+            "ezlab",
+            "in"
+          ],
+          "path": [
+            "api",
+            "contact-us",
+            ""
+          ]
+        },
+        "description": "Example of a general inquiry message"
+      },
+      "response": []
+    }
+  ]
+}
